@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:24.23.0-alpine AS builder
 
 ARG BRANCH='latest'
 ARG CLI_DIR

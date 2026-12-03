@@ -10,13 +10,13 @@ COPY . .
 RUN go build -trimpath -ldflags="-s -w" -o /canopy ./cmd/main/...
 
 # Stage 2: Build TypeScript Plugin
-FROM node:20-alpine AS typescript-builder
+FROM node:22.23.5-alpine AS typescript-builder
 WORKDIR /app
 COPY plugin/typescript/ ./
 RUN npm ci && npm run build:all
 
 # Stage 3: Runtime
-FROM node:20-alpine
+FROM node:22.23.5-alpine
 WORKDIR /app
 RUN apk add --no-cache bash procps && mkdir -p /tmp/plugin /root/.canopy plugin/typescript
 
